@@ -5,8 +5,8 @@
 apiVersion: azoth.dev/v1alpha1
 kind: CoreRegistry
 capabilities:
-  - { name: presentation, title: "Présentation à projeter", state: demandee, spec: coeur/presentation.md }
-  - { name: tableau-blanc, title: "Tableau blanc", state: demandee, spec: coeur/tableau-blanc.md }
+  - { name: presentation, title: "Présentation à projeter", state: specifiee, spec: coeur/presentation.md }
+  - { name: tableau-blanc, title: "Tableau blanc", state: specifiee, spec: coeur/tableau-blanc.md }
   - { name: planification, title: "Planification : kanban, Gantt, plan annuel", state: demandee }
   - { name: carte-idees, title: "Carte d'idées et plan en blocs déplaçables", state: demandee }
   - { name: fiches-table, title: "Fiches en table (mini-CRM)", state: demandee }
