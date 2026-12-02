@@ -1,0 +1,21 @@
+# Fiche de composition du pack « Assistant touristique ». Première décomposition, faite à la main le 2026-12-02
+# à partir de la description du porteur du projet (sources/packs_pro_imagines.md).
+apiVersion: azoth.dev/v1alpha1
+kind: Pack
+metadata: { name: assistant-touristique, version: 0.0.1, title: "Assistant touristique" }
+spec:
+  source: "sources/packs_pro_imagines.md — Assistant touristique"
+  axes: [pays, territoire]
+  needs:
+    - { need: "Données géographiques et historiques d'un territoire", sort: corpus-reference, fate: a_creer, ref: corpus-territoire }
+    - { need: "Météo en temps réel", sort: source-publique, fate: a_creer, ref: source-meteo }
+    - { need: "Trafic en temps réel", sort: source-publique, fate: a_creer, ref: source-trafic }
+    - { need: "Hôtels, restaurants, prestataires", sort: source-publique, fate: a_creer, ref: source-hebergement-restauration }
+    - { need: "Fiches prestataires", sort: modele-note, fate: a_creer, ref: modele-fiche-prestataire }
+    - { need: "Suivi des prestataires en table", fate: coeur, ref: fiches-table }
+    - { need: "Programme touristique documenté", sort: parcours, fate: a_creer, ref: parcours-programme-touristique }
+    - { need: "Carte et itinéraire", sort: ecran-pack, fate: a_creer, ref: ecran-carte-itineraire }
+    - { need: "Document PDF pour le client", fate: coeur, ref: export-pdf }
+    - { need: "Page web pour le client", fate: coeur, ref: publication-web }
+    - { need: "Conditions réelles d'une activité envoyées sur WhatsApp", sort: veille-envoi, fate: plus_tard, ref: envoi-conditions-activite }
+    - { need: "WhatsApp", sort: compte-personnel, fate: plus_tard, ref: compte-whatsapp }

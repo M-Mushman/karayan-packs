@@ -1,0 +1,31 @@
+# Fiche de composition du pack « Étudiant ». Première décomposition, faite à la main le 2026-12-02
+# à partir de la description du porteur du projet (sources/packs_pro_imagines.md).
+apiVersion: azoth.dev/v1alpha1
+kind: Pack
+metadata: { name: etudiant, version: 0.0.1, title: "Étudiant" }
+spec:
+  source: "sources/packs_pro_imagines.md — Étudiant"
+  axes: [pays, universite, discipline, niveau]
+  needs:
+    - { need: "Prise de cours dans les notes", sort: modele-note, fate: a_creer, ref: modele-cours }
+    - { need: "Connexion à la base de son université", sort: compte-personnel, fate: a_creer, ref: compte-universite, note: "Dépend de chaque université." }
+    - { need: "Compilation de cours en PDF ou par capture de pages web", fate: coeur, ref: capture-web }
+    - { need: "Fiches de révision", sort: modele-note, fate: a_creer, ref: modele-fiche-revision }
+    - { need: "Tests pour mesurer ses connaissances", sort: ecran-pack, fate: a_creer, ref: ecran-tests-connaissances }
+    - { need: "Plan de révision et suivi de l'avancement", sort: parcours, fate: a_creer, ref: parcours-plan-revision }
+    - { need: "Gantt, kanban", fate: coeur, ref: planification }
+    - { need: "RAG de ses cours, classés par année, discipline, niveau, groupe de travail", sort: corpus-personnel, fate: a_creer, ref: classement-cours-etudiant }
+    - { need: "Recherche dans ses cours, sur le poste", fate: coeur, ref: recherche-locale }
+    - { need: "Creuser un sujet sur le web et compléter un cours manquant", fate: coeur, ref: recherche-web }
+    - { need: "Cadre officiel des connaissances et des cours enseignés", sort: corpus-reference, fate: a_creer, ref: corpus-programmes-officiels }
+    - { need: "Orientation : parcours universitaires en France, en Europe et dans le monde (Erasmus)", sort: parcours, fate: a_creer, ref: parcours-orientation }
+    - { need: "Images scientifiques", sort: sortie-media, fate: a_creer, ref: sortie-schema-scientifique }
+    - { need: "Illustrations", sort: sortie-media, fate: plus_tard, ref: sortie-illustration }
+    - { need: "Dossier de présentation de travaux", fate: coeur, ref: presentation }
+    - { need: "Rapport de travaux pratiques documenté", sort: parcours, fate: a_creer, ref: parcours-rapport-tp }
+    - { need: "Thèse", sort: parcours, fate: a_creer, ref: parcours-these }
+    - { need: "Zotero", sort: compte-personnel, fate: a_creer, ref: compte-zotero }
+    - { need: "Mendeley", sort: compte-personnel, fate: a_creer, ref: compte-mendeley }
+    - { need: "Bases de publications scientifiques", sort: source-publique, fate: a_creer, ref: source-publications-ouvertes }
+    - { need: "Formules : saisie et affichage", fate: coeur, ref: formules }
+    - { need: "Commentaires sur des PDF", fate: coeur, ref: annotation-pdf }

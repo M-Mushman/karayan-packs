@@ -1,0 +1,22 @@
+# Fiche de composition du pack « Écrivain ». Première décomposition, faite à la main le 2026-12-02
+# à partir de la description du porteur du projet (sources/packs_pro_imagines.md).
+apiVersion: azoth.dev/v1alpha1
+kind: Pack
+metadata: { name: ecrivain, version: 0.0.1, title: "Écrivain" }
+spec:
+  source: "sources/packs_pro_imagines.md — Écrivain"
+  axes: [langue]
+  needs:
+    - { need: "Recherche documentaire : histoire, climat, politique, personnages d'une époque", fate: coeur, ref: recherche-web }
+    - { need: "Corpus historique de référence", sort: corpus-reference, fate: plus_tard, ref: corpus-histoire, note: "À préciser : par époque et par lieu." }
+    - { need: "Correction, y compris pour un auteur dyslexique", sort: role-assistant, fate: a_creer, ref: role-correcteur }
+    - { need: "Aide contextuelle riche", sort: role-assistant, fate: a_creer, ref: role-documentaliste }
+    - { need: "Carte d'idées, blocs déplaçables dans le plan", fate: coeur, ref: carte-idees }
+    - { need: "Résumés et préfaces", sort: parcours, fate: a_creer, ref: parcours-resume-preface }
+    - { need: "Fiches de personnage très détaillées", sort: modele-note, fate: a_creer, ref: modele-fiche-personnage }
+    - { need: "Dialogues à partir des fiches et de directives", sort: parcours, fate: a_creer, ref: parcours-dialogue }
+    - { need: "Recherche dans sa documentation et son manuscrit", fate: coeur, ref: recherche-locale }
+    - { need: "Livre", sort: sortie-bureautique, fate: a_creer, ref: gabarit-livre }
+    - { need: "Articles en épisodes", sort: sortie-bureautique, fate: a_creer, ref: gabarit-episodes }
+    - { need: "Podcast, fichier audio", sort: sortie-media, fate: plus_tard, ref: sortie-audio }
+    - { need: "Webtoon", sort: sortie-media, fate: plus_tard, ref: sortie-webtoon }

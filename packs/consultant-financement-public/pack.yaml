@@ -1,0 +1,42 @@
+# Fiche de composition du pack « Consultant en financement public ». Première décomposition, faite à la main le 2026-12-02
+# à partir de la description du porteur du projet (sources/packs_pro_imagines.md).
+apiVersion: azoth.dev/v1alpha1
+kind: Pack
+metadata: { name: consultant-financement-public, version: 0.0.1, title: "Consultant en financement public" }
+spec:
+  source: "sources/packs_pro_imagines.md — Consultant en financement public"
+  axes: [pays]
+  needs:
+    - { need: "Brevets de l'OEB", sort: source-publique, fate: a_creer, ref: source-brevets-oeb }
+    - { need: "Bases de publications scientifiques", sort: source-publique, fate: a_creer, ref: source-publications-ouvertes }
+    - { need: "Exploration par citations, comme Research Rabbit", sort: source-publique, fate: a_creer, ref: source-graphe-citations, note: "Research Rabbit n'a pas d'API publique connue : passer par les graphes de citations des bases ouvertes. À vérifier." }
+    - { need: "Vérifier en ligne si une idée est déjà connue ou publiée", sort: parcours, fate: a_creer, ref: parcours-verification-anteriorite }
+    - { need: "Zotero : bibliothèque et citations", sort: compte-personnel, fate: a_creer, ref: compte-zotero }
+    - { need: "Mendeley", sort: compte-personnel, fate: a_creer, ref: compte-mendeley }
+    - { need: "Exports bibliographiques vers Zotero ou Mendeley", sort: sortie-bureautique, fate: a_creer, ref: sortie-bibliographie }
+    - { need: "Juriste en droit fiscal et droit des affaires", sort: role-assistant, fate: a_creer, ref: role-juriste-fiscal }
+    - { need: "Assistant de R&D pour comprendre les sujets techniques", sort: role-assistant, fate: a_creer, ref: role-assistant-rd }
+    - { need: "Assistant de veille", sort: role-assistant, fate: a_creer, ref: role-veilleur-aides }
+    - { need: "Aides européennes, nationales et régionales (EIT, EIC, Bpifrance, Ademe, régions)", sort: source-publique, fate: a_creer, ref: source-aides-publiques }
+    - { need: "Veille continue des aides", sort: veille-envoi, fate: plus_tard, ref: veille-aides-publiques }
+    - { need: "Informations légales sur les entreprises, clients et prospects", sort: source-publique, fate: a_creer, ref: source-registre-entreprises }
+    - { need: "Gestion de projet : Jira, Zoho, Wrike, Notion", sort: compte-personnel, fate: a_creer, ref: compte-gestion-projet }
+    - { need: "Comptes rendus de réunion : Leexi, tl;dv", sort: compte-personnel, fate: a_creer, ref: compte-comptes-rendus-reunion }
+    - { need: "CRM ou ERP : Karlia", sort: compte-personnel, fate: a_creer, ref: compte-crm }
+    - { need: "Légifrance : CGI, LPF, Code civil et autres codes", sort: source-publique, fate: a_creer, ref: source-legifrance, note: "Notre propre connexion à l'API officielle PISTE (décision du 2026-12-02)." }
+    - { need: "Doctrine fiscale : BOFiP", sort: corpus-reference, fate: a_creer, ref: corpus-bofip, note: "Données ouvertes du BOFiP ; licence et fréquence à vérifier." }
+    - { need: "Droit fiscal à jour, en attendant : serveur public relayé", sort: serveur-mcp-tiers-relaye, fate: module, ref: "relais-fiscal-bensaid@0.1.0", note: "Usage personnel du porteur du projet ; pas pour les abonnés sans accord de l'éditeur." }
+    - { need: "État de l'art", sort: parcours, fate: a_creer, ref: parcours-etat-de-l-art }
+    - { need: "Analyse de marché et d'innovation", sort: parcours, fate: a_creer, ref: parcours-analyse-marche }
+    - { need: "Paysage de brevets", sort: parcours, fate: a_creer, ref: parcours-paysage-brevets }
+    - { need: "Analyse de droits d'exploitation", sort: parcours, fate: a_creer, ref: parcours-analyse-droits-exploitation }
+    - { need: "Rapport d'audit", sort: parcours, fate: a_creer, ref: parcours-rapport-audit }
+    - { need: "Dossier de valorisation de la recherche", sort: parcours, fate: a_creer, ref: parcours-dossier-valorisation }
+    - { need: "Réponse à l'administration fiscale", sort: parcours, fate: a_creer, ref: parcours-reponse-administration-fiscale }
+    - { need: "Gabarits de rapports", sort: sortie-bureautique, fate: a_creer, ref: gabarit-rapport-consultant }
+    - { need: "Rapports en Word", fate: coeur, ref: export-docx }
+    - { need: "Rapports en PDF", fate: coeur, ref: export-pdf }
+    - { need: "Présentations PowerPoint", fate: coeur, ref: export-pptx }
+    - { need: "Fiches clients et prospects", sort: modele-note, fate: a_creer, ref: modele-fiche-client, note: "Données de clients : sur le poste seulement." }
+    - { need: "Suivi des clients en table", fate: coeur, ref: fiches-table }
+    - { need: "Présentation", fate: coeur, ref: presentation }

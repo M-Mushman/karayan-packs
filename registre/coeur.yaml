@@ -1,0 +1,23 @@
+# Capacités attendues du cœur de SCRIBB (plan_forge_packs_pro.md, §2.3 et §8.1).
+# États : proposee (par la forge, pas encore acceptée), demandee (acceptée par le porteur du
+# projet ; cahier des charges à écrire), specifiee (cahier des charges transmis à laptop),
+# livree (dans SCRIBB, à partir de la version « since »).
+apiVersion: azoth.dev/v1alpha1
+kind: CoreRegistry
+capabilities:
+  - { name: presentation, title: "Présentation à projeter", state: demandee }
+  - { name: tableau-blanc, title: "Tableau blanc", state: demandee }
+  - { name: planification, title: "Planification : kanban, Gantt, plan annuel", state: demandee }
+  - { name: carte-idees, title: "Carte d'idées et plan en blocs déplaçables", state: demandee }
+  - { name: fiches-table, title: "Fiches en table (mini-CRM)", state: demandee }
+  - { name: annotation-pdf, title: "Annotation de PDF versée dans les notes", state: demandee }
+  - { name: capture-telephone, title: "Capture depuis le téléphone (photo, voix)", state: demandee }
+  - { name: formules, title: "Saisie et affichage de formules", state: demandee }
+  - { name: capture-web, title: "Capture de pages web", state: proposee, note: "Demandée par l'étudiant seul ; usage général." }
+  - { name: import-tableur, title: "Import d'un tableau (Excel, CSV) en fiches", state: proposee, note: "Demandé par l'enseignant seul ; usage général." }
+  - { name: recherche-locale, title: "Recherche dans le corpus personnel, sur le poste", state: proposee, note: "La recherche hybride de SCRIBB existe ; état à confirmer avec laptop." }
+  - { name: recherche-web, title: "Recherche web par l'orchestrateur", state: proposee, note: "Existe dans l'orchestrateur ; état à confirmer avec laptop." }
+  - { name: export-pdf, title: "Export PDF", state: proposee, note: "Vu en recette le 2026-12-02 ; version à confirmer avec laptop." }
+  - { name: export-docx, title: "Export Word", state: proposee }
+  - { name: export-pptx, title: "Export PowerPoint", state: proposee }
+  - { name: publication-web, title: "Publication en page web ou en blog", state: proposee }

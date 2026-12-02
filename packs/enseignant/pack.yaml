@@ -1,0 +1,25 @@
+# Fiche de composition du pack « Enseignant ». Première décomposition, faite à la main le 2026-12-02
+# à partir de la description du porteur du projet (sources/packs_pro_imagines.md).
+apiVersion: azoth.dev/v1alpha1
+kind: Pack
+metadata: { name: enseignant, version: 0.0.1, title: "Enseignant" }
+spec:
+  source: "sources/packs_pro_imagines.md — Enseignant"
+  axes: [pays, niveau, discipline]
+  needs:
+    - { need: "Corpus officiel du contenu pédagogique, par pays ou canton, niveau et discipline", sort: corpus-reference, fate: a_creer, ref: corpus-programmes-officiels }
+    - { need: "Plan de cours sur l'année", sort: parcours, fate: a_creer, ref: parcours-plan-cours-annuel }
+    - { need: "Plan annuel : vue de planification", fate: coeur, ref: planification }
+    - { need: "Fiches pédagogiques", sort: modele-note, fate: a_creer, ref: modele-fiche-pedagogique }
+    - { need: "Supports de cours à projeter", sort: parcours, fate: a_creer, ref: parcours-support-cours }
+    - { need: "Projection des supports", fate: coeur, ref: presentation }
+    - { need: "Contrôles de connaissances", sort: parcours, fate: a_creer, ref: parcours-controle-connaissances }
+    - { need: "Tests de connaissances", sort: ecran-pack, fate: a_creer, ref: ecran-tests-connaissances }
+    - { need: "Plans de travaux pratiques", sort: parcours, fate: a_creer, ref: parcours-plan-tp }
+    - { need: "Correction de copies", sort: ecran-pack, fate: a_creer, ref: ecran-correction-copies, note: "Jugé plus complexe par le porteur du projet." }
+    - { need: "Système de notes et d'appréciations (Pronote, si disponible)", sort: compte-personnel, fate: a_creer, ref: compte-pronote, note: "Pas d'API publique officielle connue. À vérifier." }
+    - { need: "Liste des élèves chargée depuis un tableau Excel", fate: coeur, ref: import-tableur }
+    - { need: "Mini-CRM par année, par classe, par élève", fate: coeur, ref: fiches-table }
+    - { need: "Fiche élève", sort: modele-note, fate: a_creer, ref: modele-fiche-eleve, note: "Données sensibles (mineurs, troubles d'apprentissage) : sur le poste seulement." }
+    - { need: "Contenus adaptés au niveau, aux troubles dys et à la langue", sort: parcours, fate: a_creer, ref: parcours-adaptation-contenu }
+    - { need: "Formules : saisie et affichage", fate: coeur, ref: formules, note: "Implicite dans la description." }

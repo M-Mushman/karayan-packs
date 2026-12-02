@@ -1,0 +1,17 @@
+# Fiche de composition du pack « Coach de vie et de bien-être ». Première décomposition, faite à la main le 2026-12-02
+# à partir de la description du porteur du projet (sources/packs_pro_imagines.md).
+apiVersion: azoth.dev/v1alpha1
+kind: Pack
+metadata: { name: coach-bien-etre, version: 0.0.1, title: "Coach de vie et de bien-être" }
+spec:
+  source: "sources/packs_pro_imagines.md — Coach de vie et de bien-être"
+  axes: [domaine]
+  needs:
+    - { need: "Documents scientifiques et culturels d'un domaine précis", sort: corpus-reference, fate: a_creer, ref: corpus-bien-etre }
+    - { need: "Fiches de contenu synthétique", sort: modele-note, fate: a_creer, ref: modele-fiche-synthese }
+    - { need: "Cours sous forme de fiches", sort: parcours, fate: a_creer, ref: parcours-cours-en-fiches }
+    - { need: "Formats courts sur un thème", sort: parcours, fate: a_creer, ref: parcours-format-court }
+    - { need: "Fiches narratives, proches du projet Morfo", sort: modele-note, fate: a_creer, ref: modele-fiche-narrative }
+    - { need: "Fiches PDF", fate: coeur, ref: export-pdf }
+    - { need: "Contenu audio à diffuser", sort: sortie-media, fate: plus_tard, ref: sortie-audio }
+    - { need: "Vidéos courtes", sort: sortie-media, fate: plus_tard, ref: sortie-video-courte, note: "À délimiter précisément." }

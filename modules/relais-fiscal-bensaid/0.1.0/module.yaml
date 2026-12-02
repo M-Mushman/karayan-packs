@@ -1,0 +1,34 @@
+# Premier module de la bibliothèque. Serveur MCP public de textes fiscaux français, relayé par
+# trois outils d'Azoth Forge. Voir plan_forge_packs_pro.md, annexe B.
+apiVersion: azoth.dev/v1alpha1
+kind: Module
+metadata:
+  name: relais-fiscal-bensaid
+  version: 0.1.0
+  title: "Droit fiscal français : BOFiP, CGI, LPF (serveur public relayé)"
+spec:
+  sort: serveur-mcp-tiers-relaye
+  runsAt: en_ligne
+  status: brouillon
+  asksHost:
+    network: [outils.bensaid-avocats.fr]
+  sources:
+    - name: "BOFiP-Impôts, doctrine en vigueur"
+      publisher: "DGFiP, servi par BENSAID Avocats"
+      licence: "Licence Ouverte Etalab 2.0"
+      url: "https://bofip.impots.gouv.fr"
+    - name: "Code général des impôts, Livre des procédures fiscales"
+      publisher: "Légifrance (DILA), servi par BENSAID Avocats"
+      licence: "Licence Ouverte Etalab 2.0"
+      url: "https://www.legifrance.gouv.fr"
+  proof:
+    command: "cargo test -p azoth-tools fiscal -- --ignored"
+  content:
+    serveur: "https://outils.bensaid-avocats.fr/mcp"
+    revisionMcp: "2025-06-18"
+    usage: "Usage personnel du porteur du projet. Relais aux abonnés seulement avec l'accord de l'éditeur."
+    outils:
+      - { distant: bofip_search, reference: "tools/fiscal-bofip-chercher@1.0.0" }
+      - { distant: bofip_get, reference: "tools/fiscal-bofip-lire@1.0.0" }
+      - { distant: legifrance_article, reference: "tools/fiscal-article@1.0.0" }
+    nonRetenus: [conventions_search, conventions_get, conventions_article, openfisca_parameter]

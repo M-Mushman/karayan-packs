@@ -1,0 +1,19 @@
+# Fiche de composition du pack « Éditeur de contenu ». Première décomposition, faite à la main le 2026-12-02
+# à partir de la description du porteur du projet (sources/packs_pro_imagines.md).
+apiVersion: azoth.dev/v1alpha1
+kind: Pack
+metadata: { name: editeur-contenu, version: 0.0.1, title: "Éditeur de contenu" }
+spec:
+  source: "sources/packs_pro_imagines.md — Éditeur de contenu"
+  axes: [domaine]
+  needs:
+    - { need: "Corpus de connaissance du domaine, particulièrement à jour", sort: corpus-reference, fate: a_creer, ref: corpus-domaine-editeur }
+    - { need: "Tenue à jour du corpus", sort: veille-envoi, fate: plus_tard, ref: veille-domaine }
+    - { need: "Calendrier éditorial", sort: parcours, fate: a_creer, ref: parcours-calendrier-editorial }
+    - { need: "Planification des contenus", fate: coeur, ref: planification }
+    - { need: "Épisode généré, trié, ancré dans le corpus", sort: parcours, fate: a_creer, ref: parcours-episode }
+    - { need: "Épisode transformé en cahier des charges pour des prestataires", sort: parcours, fate: a_creer, ref: parcours-cahier-charges-production }
+    - { need: "Voix de synthèse", sort: sortie-media, fate: plus_tard, ref: sortie-audio }
+    - { need: "Diaporama", sort: sortie-media, fate: plus_tard, ref: sortie-diaporama }
+    - { need: "Vidéo", sort: sortie-media, fate: plus_tard, ref: sortie-video-courte }
+    - { need: "Webtoon", sort: sortie-media, fate: plus_tard, ref: sortie-webtoon }

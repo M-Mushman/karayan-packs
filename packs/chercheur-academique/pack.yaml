@@ -1,0 +1,27 @@
+# Fiche de composition du pack « Chercheur académique ». Première décomposition, faite à la main le 2026-12-02
+# à partir de la description du porteur du projet (sources/packs_pro_imagines.md).
+apiVersion: azoth.dev/v1alpha1
+kind: Pack
+metadata: { name: chercheur-academique, version: 0.0.1, title: "Chercheur académique" }
+spec:
+  source: "sources/packs_pro_imagines.md — Chercheur académique"
+  axes: [discipline]
+  needs:
+    - { need: "Brevets de l'OEB", sort: source-publique, fate: a_creer, ref: source-brevets-oeb }
+    - { need: "Bases de publications scientifiques", sort: source-publique, fate: a_creer, ref: source-publications-ouvertes }
+    - { need: "Exploration par citations, comme Research Rabbit", sort: source-publique, fate: a_creer, ref: source-graphe-citations, note: "Research Rabbit n'a pas d'API publique connue : passer par les graphes de citations des bases ouvertes. À vérifier." }
+    - { need: "Vérifier en ligne si une idée est déjà connue ou publiée", sort: parcours, fate: a_creer, ref: parcours-verification-anteriorite }
+    - { need: "Zotero : bibliothèque et citations", sort: compte-personnel, fate: a_creer, ref: compte-zotero }
+    - { need: "Mendeley", sort: compte-personnel, fate: a_creer, ref: compte-mendeley }
+    - { need: "Exports bibliographiques vers Zotero ou Mendeley", sort: sortie-bureautique, fate: a_creer, ref: sortie-bibliographie }
+    - { need: "Notes en cahier de laboratoire, avec ses outils et ses standards", sort: modele-note, fate: a_creer, ref: modele-cahier-laboratoire }
+    - { need: "Assistant d'écriture d'articles scientifiques", sort: role-assistant, fate: a_creer, ref: role-redacteur-scientifique }
+    - { need: "Article scientifique à partir des notes", sort: parcours, fate: a_creer, ref: parcours-article-scientifique }
+    - { need: "Rapport de recherche", sort: parcours, fate: a_creer, ref: parcours-rapport-recherche }
+    - { need: "Schémas scientifiques", sort: sortie-media, fate: a_creer, ref: sortie-schema-scientifique }
+    - { need: "Formules mathématiques et chimiques : dictionnaires", sort: lexique, fate: a_creer, ref: lexique-formules }
+    - { need: "Formules : saisie et affichage", fate: coeur, ref: formules }
+    - { need: "Photos jointes depuis le téléphone", fate: coeur, ref: capture-telephone }
+    - { need: "Commentaires sur des PDF, versés dans les notes", fate: coeur, ref: annotation-pdf }
+    - { need: "Tableau blanc", fate: coeur, ref: tableau-blanc }
+    - { need: "Présentation pour projeter un cours", fate: coeur, ref: presentation }

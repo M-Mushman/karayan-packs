@@ -1,0 +1,22 @@
+# Fiche de composition du pack « Assistant de tous les jours ». Première décomposition, faite à la main le 2026-12-02
+# à partir de la description du porteur du projet (sources/packs_pro_imagines.md).
+apiVersion: azoth.dev/v1alpha1
+kind: Pack
+metadata: { name: assistant-quotidien, version: 0.0.1, title: "Assistant de tous les jours" }
+spec:
+  source: "sources/packs_pro_imagines.md — Assistant de tous les jours"
+  axes: [pays]
+  needs:
+    - { need: "Information de santé", sort: role-assistant, fate: a_creer, ref: role-information-medicale, note: "Aide à l'information, jamais « médecin »." }
+    - { need: "Information juridique", sort: role-assistant, fate: a_creer, ref: role-information-juridique, note: "Aide à l'information, jamais « avocat »." }
+    - { need: "Démarches administratives", sort: role-assistant, fate: a_creer, ref: role-information-administrative }
+    - { need: "Droit, fiscalité et démarches du quotidien, par pays", sort: corpus-reference, fate: a_creer, ref: corpus-demarches-administratives }
+    - { need: "Textes officiels", sort: source-publique, fate: a_creer, ref: source-legifrance }
+    - { need: "Classement des documents administratifs, souverain et confidentiel", sort: corpus-personnel, fate: a_creer, ref: classement-papiers-administratifs, note: "Données sensibles : sur le poste seulement." }
+    - { need: "Recherche dans ses papiers, sur le poste", fate: coeur, ref: recherche-locale }
+    - { need: "Compléter des documents administratifs de son pays", sort: ecran-pack, fate: a_creer, ref: ecran-formulaire-administratif }
+    - { need: "CV", sort: parcours, fate: a_creer, ref: parcours-cv }
+    - { need: "Courrier au bon ton", sort: parcours, fate: a_creer, ref: parcours-courrier }
+    - { need: "Fiches de recettes de cuisine", sort: modele-note, fate: a_creer, ref: modele-recette }
+    - { need: "Liste de courses", sort: modele-note, fate: a_creer, ref: modele-liste-courses }
+    - { need: "Blog personnel, jardin de notes", fate: coeur, ref: publication-web }

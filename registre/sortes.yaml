@@ -1,0 +1,28 @@
+# Registre des sortes de modules (plan_forge_packs_pro.md, §2.2 et §3.2).
+# La liste est ouverte : une sorte nouvelle s'inscrit ici avant son premier module.
+# États : observee (vue dans des descriptions de métiers), a_l_essai (au moins un module
+# existe et marche ; seule l'enveloppe est imposée), fixee (contrat écrit, sur décision produit,
+# quand trois modules existent dans au moins deux métiers).
+apiVersion: azoth.dev/v1alpha1
+kind: SortRegistry
+sorts:
+  - { name: source-publique, title: "Source publique interrogée en ligne", state: observee }
+  - name: serveur-mcp-tiers-relaye
+    title: "Serveur MCP tiers relayé par notre socle"
+    state: observee
+    note: "Jamais branché directement chez un abonné ; outils retenus et descriptions figés dans la version."
+  - name: compte-personnel
+    title: "Compte personnel de l'utilisateur dans un logiciel tiers"
+    state: observee
+    note: "Identifiants gardés sur le poste ; la connexion passe par SCRIBB (décision du 2026-12-02)."
+  - { name: corpus-reference, title: "Corpus de référence fourni par KARAYAN", state: observee, note: "Construit et servi par la forge à RAG (projet voisin)." }
+  - { name: corpus-personnel, title: "Corpus personnel de l'utilisateur", state: observee, note: "Reste sur le poste ; le pack fournit le schéma de classement." }
+  - { name: role-assistant, title: "Rôle d'assistant", state: observee }
+  - { name: lexique, title: "Lexique et dictionnaire", state: observee }
+  - { name: modele-note, title: "Modèle de note et objet structuré", state: observee }
+  - { name: parcours, title: "Parcours de production", state: observee }
+  - { name: sortie-bureautique, title: "Format de sortie bureautique", state: observee }
+  - { name: sortie-media, title: "Format de sortie son, vidéo, image", state: observee, note: "Lot à part, plus tard (décision du 2026-12-02)." }
+  - { name: capture, title: "Capture (photo, voix, page web, PDF, tableur)", state: observee }
+  - { name: ecran-pack, title: "Écran propre à un pack", state: observee, note: "Installable dans un SCRIBB déjà livré, sans reconstruction." }
+  - { name: veille-envoi, title: "Veille et envoi programmé", state: observee, note: "Demande un service en ligne par abonné ; plus tard." }

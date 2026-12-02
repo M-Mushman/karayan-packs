@@ -1,0 +1,20 @@
+# Fiche de composition du pack « Assistant de direction ». Première décomposition, faite à la main le 2026-12-02
+# à partir de la description du porteur du projet (sources/packs_pro_imagines.md).
+apiVersion: azoth.dev/v1alpha1
+kind: Pack
+metadata: { name: assistant-direction, version: 0.0.1, title: "Assistant de direction" }
+spec:
+  source: "sources/packs_pro_imagines.md — Assistant de direction"
+  axes: [pays]
+  needs:
+    - { need: "Organisation du travail et planification des tâches", fate: coeur, ref: planification }
+    - { need: "Rapports pour des conseils d'administration", sort: parcours, fate: a_creer, ref: parcours-rapport-conseil-administration }
+    - { need: "Présentation des rapports", fate: coeur, ref: presentation }
+    - { need: "Second cerveau : contredire et confronter des idées", sort: role-assistant, fate: a_creer, ref: role-contradicteur }
+    - { need: "Formaliser des idées à partir de notes, de vocaux, de photos", fate: coeur, ref: capture-telephone }
+    - { need: "Carte d'idées", fate: coeur, ref: carte-idees }
+    - { need: "Note sourcée pour déléguer un travail à partir d'une idée", sort: parcours, fate: a_creer, ref: parcours-note-de-delegation }
+    - { need: "Données de marché et de finance", sort: source-publique, fate: a_creer, ref: source-donnees-marche }
+    - { need: "Synthèse de grandes quantités de données hétérogènes", sort: role-assistant, fate: a_creer, ref: role-synthetiseur }
+    - { need: "Tableaux de bord", sort: ecran-pack, fate: a_creer, ref: ecran-tableau-de-bord }
+    - { need: "Recherche dans les notes et les données de l'entreprise", fate: coeur, ref: recherche-locale }
