@@ -9,7 +9,7 @@ metadata:
 spec:
   sort: serveur-mcp-tiers-relaye
   runsAt: en_ligne
-  status: brouillon
+  status: a_l_essai
   asksHost:
     network: [outils.bensaid-avocats.fr]
   sources:
@@ -22,7 +22,9 @@ spec:
       licence: "Licence Ouverte Etalab 2.0"
       url: "https://www.legifrance.gouv.fr"
   proof:
-    command: "cargo test -p azoth-tools fiscal -- --ignored"
+    command: "cargo test -p azoth-tools --lib real_fiscal -- --ignored"
+    lastRun: "2026-12-02"
+    result: ok
   content:
     serveur: "https://outils.bensaid-avocats.fr/mcp"
     revisionMcp: "2025-06-18"

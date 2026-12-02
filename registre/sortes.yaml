@@ -9,7 +9,7 @@ sorts:
   - { name: source-publique, title: "Source publique interrogée en ligne", state: observee }
   - name: serveur-mcp-tiers-relaye
     title: "Serveur MCP tiers relayé par notre socle"
-    state: observee
+    state: a_l_essai
     note: "Jamais branché directement chez un abonné ; outils retenus et descriptions figés dans la version."
   - name: compte-personnel
     title: "Compte personnel de l'utilisateur dans un logiciel tiers"
