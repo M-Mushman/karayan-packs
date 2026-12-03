@@ -6,7 +6,10 @@
 apiVersion: azoth.dev/v1alpha1
 kind: SortRegistry
 sorts:
-  - { name: source-publique, title: "Source publique interrogée en ligne", state: observee }
+  - name: source-publique
+    title: "Source publique interrogée en ligne"
+    state: a_l_essai
+    note: "Descripteur déclaratif (kind: SourcePublique) lu par le moteur commun d'Azoth Forge ; premier module : OpenAlex (2026-12-03). Format à confronter à l'OEB et à Légifrance avant de le fixer."
   - name: serveur-mcp-tiers-relaye
     title: "Serveur MCP tiers relayé par notre socle"
     state: a_l_essai

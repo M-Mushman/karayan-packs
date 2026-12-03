@@ -8,8 +8,8 @@ spec:
   axes: [pays]
   needs:
     - { need: "Brevets de l'OEB", sort: source-publique, fate: a_creer, ref: source-brevets-oeb }
-    - { need: "Bases de publications scientifiques", sort: source-publique, fate: a_creer, ref: source-publications-ouvertes }
-    - { need: "Exploration par citations, comme Research Rabbit", sort: source-publique, fate: a_creer, ref: source-graphe-citations, note: "Research Rabbit n'a pas d'API publique connue : passer par les graphes de citations des bases ouvertes. À vérifier." }
+    - { need: "Bases de publications scientifiques", sort: source-publique, fate: module, ref: source-publications-ouvertes@0.1.0 }
+    - { need: "Exploration par citations, comme Research Rabbit", sort: source-publique, fate: module, ref: source-publications-ouvertes@0.1.0, note: "Research Rabbit n'a pas d'API publique connue : couvert par le graphe de citations d'OpenAlex (publications_citant)." }
     - { need: "Vérifier en ligne si une idée est déjà connue ou publiée", sort: parcours, fate: a_creer, ref: parcours-verification-anteriorite }
     - { need: "Zotero : bibliothèque et citations", sort: compte-personnel, fate: a_creer, ref: compte-zotero }
     - { need: "Mendeley", sort: compte-personnel, fate: a_creer, ref: compte-mendeley }

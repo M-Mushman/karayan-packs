@@ -1,0 +1,99 @@
+# Source publique : publications scientifiques et graphe de citations, par l'API ouverte d'OpenAlex.
+# Premier descripteur de la sorte « source publique » (plan_forge_packs_pro.md, tranche T3).
+# Documentation relevée le 2026-12-03 : https://docs.openalex.org — sans clé ; un contact dans
+# « mailto » place les appels dans la file prioritaire de l'éditeur. Données sous licence CC0.
+apiVersion: azoth.dev/v1alpha1
+kind: SourcePublique
+metadata:
+  name: publications-openalex
+  version: 0.1.0
+  title: "OpenAlex (publications scientifiques ouvertes, CC0)"
+spec:
+  base: https://api.openalex.org
+  releve: "2026-12-03"
+  parametres_fixes:
+    mailto: hello@karayan.tech
+  delai_s: 20
+  appels_par_minute: 60
+  cache_s: 3600
+  liens: ["https://doi.org/", "https://openalex.org/"]
+  outils:
+    - nom: publications_chercher
+      reference: tools/source-publications-chercher@1.0.0
+      description: >-
+        Cherche des publications scientifiques (articles, livres, thèses) dans OpenAlex, base
+        ouverte mondiale. Rend des publications numérotées : titre, auteurs, revue, date, nombre de
+        citations, résumé quand l'éditeur le publie, lien DOI, et un identifiant à passer à
+        publication_lire ou publications_citant. Écris la question avec les mots du domaine, de
+        préférence en anglais.
+      arguments:
+        question: { type: texte, requis: true, min: 3, max: 300, description: "Les mots à chercher dans les titres, résumés et textes." }
+        annee_min: { type: entier, min: 1500, max: 2100, description: "Année de publication minimale." }
+        annee_max: { type: entier, min: 1500, max: 2100, description: "Année de publication maximale." }
+        acces_libre: { type: booleen, description: "true : seulement les publications en accès libre." }
+        tri: { type: texte, valeurs: ["pertinence", "citations", "date"], defaut: "pertinence", vers: { pertinence: "relevance_score:desc", citations: "cited_by_count:desc", date: "publication_date:desc" }, description: "Ordre : pertinence, citations (les plus citées d'abord) ou date (les plus récentes d'abord)." }
+        nombre: { type: entier, min: 1, max: 10, defaut: 5, description: "Nombre de publications à rendre (1 à 10)." }
+      appel:
+        chemin: /works
+        parametres:
+          search: "{question}"
+          per-page: "{nombre}"
+          filter: ["from_publication_date:{annee_min}-01-01", "to_publication_date:{annee_max}-12-31", "is_oa:{acces_libre}"]
+          sort: "{tri}"
+      reponse:
+        liste: results
+        total: meta.count
+        champs: &publication
+          titre: display_name
+          url: "doi || id"
+          identifiant: { fonction: dernier_segment, de: id }
+          date: publication_date
+          auteurs: "join(', ', authorships[:8].author.display_name)"
+          revue: primary_location.source.display_name
+          type: type
+          citations: cited_by_count
+          acces_libre: open_access.is_oa
+          extrait: { fonction: texte_index_inverse, de: abstract_inverted_index }
+    - nom: publication_lire
+      reference: tools/source-publication-lire@1.0.0
+      description: >-
+        Lit la fiche complète d'une publication d'OpenAlex : résumé, auteurs et institutions,
+        revue, date, citations reçues, nombre de références, sujets. L'identifiant vient de
+        publications_chercher (W suivi de chiffres) ou est un DOI écrit « doi:10.… ».
+      arguments:
+        identifiant: { type: identifiant, requis: true, min: 2, max: 200, description: "Identifiant OpenAlex (W123…) ou « doi:10.… »." }
+      appel:
+        chemin: /works/{identifiant}
+      reponse:
+        champs:
+          titre: display_name
+          url: "doi || id"
+          identifiant: { fonction: dernier_segment, de: id }
+          date: publication_date
+          auteurs: "join(', ', authorships[:8].author.display_name)"
+          revue: primary_location.source.display_name
+          type: type
+          citations: cited_by_count
+          acces_libre: open_access.is_oa
+          extrait: { fonction: texte_index_inverse, de: abstract_inverted_index }
+          institutions: "join(', ', institutions[:8].display_name)"
+          references: referenced_works_count
+          sujets: "join(', ', topics[:5].display_name)"
+    - nom: publications_citant
+      reference: tools/source-publications-citant@1.0.0
+      description: >-
+        Rend les publications qui citent une publication donnée (graphe de citations d'OpenAlex),
+        les plus citées d'abord. L'identifiant vient de publications_chercher.
+      arguments:
+        identifiant: { type: identifiant, requis: true, min: 2, max: 40, description: "Identifiant OpenAlex de la publication citée (W123…)." }
+        nombre: { type: entier, min: 1, max: 10, defaut: 5, description: "Nombre de publications à rendre (1 à 10)." }
+      appel:
+        chemin: /works
+        parametres:
+          filter: "cites:{identifiant}"
+          sort: "cited_by_count:desc"
+          per-page: "{nombre}"
+      reponse:
+        liste: results
+        total: meta.count
+        champs: *publication

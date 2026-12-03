@@ -26,6 +26,6 @@ spec:
     - { need: "Thèse", sort: parcours, fate: a_creer, ref: parcours-these }
     - { need: "Zotero", sort: compte-personnel, fate: a_creer, ref: compte-zotero }
     - { need: "Mendeley", sort: compte-personnel, fate: a_creer, ref: compte-mendeley }
-    - { need: "Bases de publications scientifiques", sort: source-publique, fate: a_creer, ref: source-publications-ouvertes }
+    - { need: "Bases de publications scientifiques", sort: source-publique, fate: module, ref: source-publications-ouvertes@0.1.0 }
     - { need: "Formules : saisie et affichage", fate: coeur, ref: formules }
     - { need: "Commentaires sur des PDF", fate: coeur, ref: annotation-pdf }

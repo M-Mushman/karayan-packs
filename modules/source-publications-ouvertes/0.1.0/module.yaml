@@ -1,0 +1,32 @@
+# Premier module de la sorte « source publique » (plan_forge_packs_pro.md, tranche T3) :
+# publications scientifiques et graphe de citations, par l'API ouverte d'OpenAlex.
+# Le descripteur (source.yaml) est interprété par le moteur commun d'Azoth Forge
+# (azoth-tools, module sources) : aucun code propre à ce module.
+apiVersion: azoth.dev/v1alpha1
+kind: Module
+metadata:
+  name: source-publications-ouvertes
+  version: 0.1.0
+  title: "Publications scientifiques et graphe de citations (OpenAlex)"
+spec:
+  sort: source-publique
+  runsAt: en_ligne
+  status: a_l_essai
+  asksHost:
+    network: [api.openalex.org]
+  sources:
+    - name: "OpenAlex"
+      publisher: "OurResearch"
+      licence: "CC0"
+      url: "https://openalex.org"
+  proof:
+    command: "cargo test -p azoth-tools --lib reel_openalex -- --ignored"
+    lastRun: "2026-12-03"
+    result: ok
+  content:
+    descripteur: source.yaml
+    outils:
+      - { nom: publications_chercher, reference: "tools/source-publications-chercher@1.0.0" }
+      - { nom: publication_lire, reference: "tools/source-publication-lire@1.0.0" }
+      - { nom: publications_citant, reference: "tools/source-publications-citant@1.0.0" }
+    limites: "Les résumés manquent quand l'éditeur ne les publie pas (environ trois publications sur dix)."
