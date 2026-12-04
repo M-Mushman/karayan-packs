@@ -1,0 +1,36 @@
+# Deuxième module de la sorte « source publique » (plan_forge_packs_pro.md, tranche T3) : la liste
+# des organismes, experts, bureaux de style et stylistes agréés au titre du crédit d'impôt recherche,
+# jeu de données ouvert du ministère de l'Enseignement supérieur et de la Recherche (API Explore v2.1).
+# Le descripteur (source.yaml) est interprété par le moteur commun d'Azoth Forge (azoth-tools,
+# module sources) : aucun code propre à ce module.
+apiVersion: azoth.dev/v1alpha1
+kind: Module
+metadata:
+  name: source-agrements-cir
+  version: 0.1.0
+  title: "Organismes et experts agréés au titre du CIR (ministère de l'Enseignement supérieur et de la Recherche)"
+spec:
+  sort: source-publique
+  runsAt: en_ligne
+  status: a_l_essai
+  asksHost:
+    network: [data.enseignementsup-recherche.gouv.fr]
+  sources:
+    - name: "Organismes, experts, bureaux de style et stylistes agréés CIR"
+      publisher: "Ministère de l'Enseignement supérieur et de la Recherche"
+      licence: "Licence Ouverte v2.0 (Etalab)"
+      url: "https://data.enseignementsup-recherche.gouv.fr/explore/dataset/organismes-experts-bureaux-2-style-stylistes-agrees-credit-d-impot-recherche-cir/"
+  proof:
+    command: "cargo test -p azoth-tools --lib reel_agrements_cir -- --ignored"
+    lastRun: "2026-12-04"
+    result: ok
+  content:
+    descripteur: source.yaml
+    outils:
+      - { nom: agrement_cir_siren, reference: "tools/source-agrement-cir-siren@1.0.0" }
+      - { nom: agrements_cir_chercher, reference: "tools/source-agrements-cir-chercher@1.0.0" }
+    limites: >-
+      Liste indicative, non opposable à l'administration : seule la décision d'agrément, à demander
+      au prestataire, fait foi ; une absence de la liste ne prouve pas l'absence d'agrément. Un
+      enregistrement par période d'agrément. Le téléphone et la géolocalisation des experts
+      (personnes physiques) ne sont jamais rendus.

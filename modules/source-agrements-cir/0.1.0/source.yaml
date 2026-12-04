@@ -1,0 +1,93 @@
+# Source publique : organismes, experts, bureaux de style et stylistes agréés au titre du crédit
+# d'impôt recherche (CIR), jeu de données ouvert du ministère de l'Enseignement supérieur et de la
+# Recherche (API Explore v2.1). Deuxième descripteur de la sorte « source publique »
+# (plan_forge_packs_pro.md, tranche T3), demandé par le porteur du projet le 2026-12-04.
+# Relevé le 2026-12-04 : 31 092 enregistrements, Licence Ouverte v2.0 (Etalab), mis à jour le
+# 2026-12-02 ; un enregistrement par période d'agrément (une même structure peut en avoir plusieurs).
+# La liste est INDICATIVE : elle ne remplace pas la décision d'agrément et n'est pas opposable à
+# l'administration. Le téléphone et la géolocalisation des experts (personnes physiques) ne sont
+# jamais demandés.
+apiVersion: azoth.dev/v1alpha1
+kind: SourcePublique
+metadata:
+  name: agrements-cir
+  version: 0.1.0
+  title: "Organismes et experts agréés CIR (ministère de l'Enseignement supérieur et de la Recherche, Licence Ouverte)"
+spec:
+  base: https://data.enseignementsup-recherche.gouv.fr
+  releve: "2026-12-04"
+  delai_s: 20
+  appels_par_minute: 60
+  cache_s: 3600
+  liens: ["https://scanr.enseignementsup-recherche.gouv.fr/"]
+  outils:
+    - nom: agrement_cir_siren
+      reference: tools/source-agrement-cir-siren@1.0.0
+      description: >-
+        Vérifie si une structure, désignée par son SIREN, figure dans la liste des organismes
+        agréés au titre du crédit d'impôt recherche (CIR), et pour quelles années. Rend ses
+        périodes d'agrément numérotées, les plus récentes d'abord : désignation, type d'agrément,
+        activité, années, ville, fiche scanR. La liste est indicative et non opposable : rappelle
+        que seule la décision d'agrément, à demander au prestataire, fait foi. Une absence de la
+        liste ne prouve pas l'absence d'agrément.
+      arguments:
+        siren: { type: identifiant, requis: true, min: 9, max: 9, description: "Numéro SIREN à 9 chiffres, sans espaces." }
+        annee: { type: entier, min: 2000, max: 2040, description: "Année des dépenses à vérifier (facultatif)." }
+      appel:
+        chemin: /api/explore/v2.1/catalog/datasets/organismes-experts-bureaux-2-style-stylistes-agrees-credit-d-impot-recherche-cir/records
+        parametres:
+          where: { joindre: " and ", elements: ["siren=\"{siren}\"", "annees=\"{annee}\""] }
+          order_by: "fin desc"
+          limit: "20"
+      reponse: &reponse
+        liste: results
+        total: total_count
+        champs: &agrement
+          titre: designation
+          # Une adresse par période : le moteur d'exécution donne le même numéro à une même adresse.
+          url: "scanr && join('', [scanr, '#agrement-', debut, '-', fin])"
+          extrait: >-
+            join('', [type_lib || 'agrément', ' — activité : ', activite || 'non précisée',
+            ' — agréé pour : ', join(', ', annees || `[]`), ' — ', ville || '', ' (', dep_nom || '', ', ', reg_nom || '', ')'])
+          siren: siren
+          type: type_lib
+          personne: "org_pers == 'Personne'"
+          activite: activite
+          annees: "join(', ', annees || `[]`)"
+          debut: debut
+          fin: fin
+          ville: ville
+          departement: dep_nom
+          region: reg_nom
+    - nom: agrements_cir_chercher
+      reference: tools/source-agrements-cir-chercher@1.0.0
+      description: >-
+        Cherche dans la liste des organismes, experts, bureaux de style et stylistes agréés au
+        titre du crédit d'impôt recherche (CIR) : par nom, par domaine d'activité, par région ou
+        département, par année d'agrément et par type. Sert à vérifier un prestataire dont on n'a
+        pas le SIREN, ou à trouver des organismes agréés dans un domaine. Rend des périodes
+        d'agrément numérotées. Liste indicative et non opposable : seule la décision d'agrément
+        fait foi.
+      arguments:
+        nom: { type: texte, min: 2, max: 120, interdits: "\"\\", description: "Mots du nom de la structure ou de l'expert." }
+        activite: { type: texte, min: 2, max: 80, interdits: "\"\\", description: "Mots du domaine d'activité (chimie, informatique, sciences médicales…)." }
+        region: { type: texte, min: 2, max: 60, interdits: "\"\\", description: "Région (nom, par exemple Occitanie)." }
+        departement: { type: texte, min: 2, max: 60, interdits: "\"\\", description: "Département (nom, par exemple Gard)." }
+        annee: { type: entier, min: 2000, max: 2040, description: "Année d'agrément." }
+        categorie: { type: texte, valeurs: ["organisme", "expert", "bureau_de_style", "styliste"], vers: { organisme: "Organismes de recherche agréés", expert: "Experts scientifiques ou techniques", bureau_de_style: "Bureaux de style agréés auxquels peuvent faire appel les entreprises industrielles du secteur textile-habillement-cuir", styliste: "Stylistes agréés auxquels peuvent faire appel les entreprises industrielles du secteur textile-habillement-cuir" }, description: "Type : organisme, expert, bureau_de_style ou styliste." }
+        nombre: { type: entier, min: 1, max: 20, defaut: 10, description: "Nombre de résultats (1 à 20)." }
+      appel:
+        chemin: /api/explore/v2.1/catalog/datasets/organismes-experts-bureaux-2-style-stylistes-agrees-credit-d-impot-recherche-cir/records
+        parametres:
+          where:
+            joindre: " and "
+            elements:
+              - "search(designation, \"{nom}\")"
+              - "search(activite, \"{activite}\")"
+              - "search(reg_nom, \"{region}\")"
+              - "search(dep_nom, \"{departement}\")"
+              - "annees=\"{annee}\""
+              - "type_lib=\"{categorie}\""
+          order_by: "fin desc"
+          limit: "{nombre}"
+      reponse: *reponse

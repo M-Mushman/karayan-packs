@@ -19,6 +19,7 @@ spec:
     - { need: "Assistant de veille", sort: role-assistant, fate: a_creer, ref: role-veilleur-aides }
     - { need: "Aides européennes, nationales et régionales (EIT, EIC, Bpifrance, Ademe, régions)", sort: source-publique, fate: a_creer, ref: source-aides-publiques }
     - { need: "Veille continue des aides", sort: veille-envoi, fate: plus_tard, ref: veille-aides-publiques }
+    - { need: "Organismes et experts agréés au titre du CIR (vérifier un prestataire de R&D sous-traitée)", sort: source-publique, fate: module, ref: source-agrements-cir@0.1.0, note: "Demandé par le porteur du projet le 2026-12-04 ; liste indicative et non opposable." }
     - { need: "Informations légales sur les entreprises, clients et prospects", sort: source-publique, fate: a_creer, ref: source-registre-entreprises }
     - { need: "Gestion de projet : Jira, Zoho, Wrike, Notion", sort: compte-personnel, fate: a_creer, ref: compte-gestion-projet }
     - { need: "Comptes rendus de réunion : Leexi, tl;dv", sort: compte-personnel, fate: a_creer, ref: compte-comptes-rendus-reunion }
