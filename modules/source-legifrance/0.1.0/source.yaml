@@ -1,0 +1,67 @@
+# Source publique : articles en vigueur des codes français, par l'API Légifrance de la DILA, servie
+# par PISTE (piste.gouv.fr). Troisième descripteur de la sorte « source publique »
+# (plan_forge_packs_pro.md, tranche T3 et annexe B), premier à demander une authentification.
+# Relevé le 2026-12-04 : OAuth2 « client credentials » (jeton d'une heure, portée « openid »),
+# appels en POST avec un corps JSON même pour une lecture. Les identifiants de l'application PISTE
+# sont lus par azothd dans un fichier du dossier des secrets (jamais dans ce descripteur, jamais
+# montrés au modèle). Identifiants des codes vérifiés un à un sur un article connu.
+apiVersion: azoth.dev/v1alpha1
+kind: SourcePublique
+metadata:
+  name: legifrance-codes
+  version: 0.1.0
+  title: "Légifrance (DILA), codes en vigueur"
+spec:
+  base: https://api.piste.gouv.fr/dila/legifrance/lf-engine-app
+  releve: "2026-12-04"
+  authentification:
+    type: oauth2_client
+    jeton: https://oauth.piste.gouv.fr/api/oauth/token
+    scope: openid
+    identifiants: { fichier: piste.env, id: PISTE_CLIENT_ID, secret: PISTE_CLIENT_SECRET }
+  delai_s: 20
+  appels_par_minute: 30
+  cache_s: 3600
+  max_texte: 20000
+  liens: ["https://www.legifrance.gouv.fr/"]
+  outils:
+    - nom: article_code_lire
+      reference: tools/source-legifrance-article@1.0.0
+      description: >-
+        Lit le texte EN VIGUEUR d'un article d'un code français sur Légifrance (source officielle de
+        la DILA) : code général des impôts et son annexe III, livre des procédures fiscales, codes
+        civil, de commerce, du travail, de la recherche, de la propriété intellectuelle, de la
+        sécurité sociale. Rend le texte intégral de l'article, la date de début de la version en
+        vigueur, la section du code et le lien Légifrance. Cite l'article par son numéro de source.
+      arguments:
+        code:
+          type: texte
+          requis: true
+          valeurs: [cgi, cgi_annexe_3, lpf, civil, commerce, travail, recherche, propriete_intellectuelle, securite_sociale]
+          vers:
+            cgi: LEGITEXT000006069577
+            cgi_annexe_3: LEGITEXT000006069574
+            lpf: LEGITEXT000006069583
+            civil: LEGITEXT000006070721
+            commerce: LEGITEXT000005634379
+            travail: LEGITEXT000006072050
+            recherche: LEGITEXT000006071190
+            propriete_intellectuelle: LEGITEXT000006069414
+            securite_sociale: LEGITEXT000006073189
+          description: "Le code : cgi, cgi_annexe_3, lpf, civil, commerce, travail, recherche, propriete_intellectuelle ou securite_sociale."
+        article: { type: texte, requis: true, min: 1, max: 30, interdits: "\"\\{}", description: "Numéro de l'article tel qu'il s'écrit dans le code : « 244 quater B », « L45 B », « 49 septies F », « L611-10 »." }
+      appel:
+        chemin: /consult/getArticleWithIdAndNum
+        methode: post
+        corps: { id: "{code}", num: "{article}" }
+      reponse:
+        liste: "[article] | [?@ != null]"
+        champs:
+          titre: "join('', [textTitles[0].titreLong || 'Code', ', article ', num])"
+          url: "join('', ['https://www.legifrance.gouv.fr/codes/article_lc/', id])"
+          date: { fonction: date_depuis_ms, de: dateDebut }
+          extrait: texte
+          etat: etat
+          section: sectionParentTitre
+          nota: nota
+          identifiant: id

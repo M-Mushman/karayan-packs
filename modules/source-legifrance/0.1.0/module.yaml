@@ -1,0 +1,39 @@
+# Troisième module de la sorte « source publique » (plan_forge_packs_pro.md, tranche T3), premier à
+# demander une authentification : les articles en vigueur des codes français, par l'API Légifrance de
+# la DILA servie par PISTE (OAuth2 « client credentials », appels POST à corps JSON). Notre propre
+# connexion à l'API officielle (décision du 2026-12-02). Le descripteur (source.yaml) est interprété
+# par le moteur commun d'Azoth Forge (azoth-tools, module sources) : aucun code propre à ce module.
+apiVersion: azoth.dev/v1alpha1
+kind: Module
+metadata:
+  name: source-legifrance
+  version: 0.1.0
+  title: "Légifrance (DILA) : articles en vigueur des codes"
+spec:
+  sort: source-publique
+  runsAt: en_ligne
+  status: a_l_essai
+  asksHost:
+    network: [oauth.piste.gouv.fr, api.piste.gouv.fr]
+    # Identifiants de l'application PISTE de l'hôte : fichier piste.env du dossier des secrets
+    # (~/.config/azoth sur azoth, droits 600). Jamais dans ce dépôt, jamais montrés au modèle.
+    credentials: ["piste.env (PISTE_CLIENT_ID, PISTE_CLIENT_SECRET)"]
+  sources:
+    - name: "Légifrance, codes consolidés"
+      publisher: "Direction de l'information légale et administrative (DILA)"
+      licence: "Licence Ouverte v2.0 (Etalab) pour les données ; conditions d'utilisation de PISTE pour l'API"
+      url: "https://piste.gouv.fr/"
+  proof:
+    command: "cargo test -p azoth-tools --lib reel_legifrance -- --ignored"
+    lastRun: "2026-12-04"
+    result: ok
+  content:
+    descripteur: source.yaml
+    outils:
+      - { nom: article_code_lire, reference: "tools/source-legifrance-article@1.0.0" }
+    codes: [cgi, cgi_annexe_3, lpf, civil, commerce, travail, recherche, propriete_intellectuelle, securite_sociale]
+    limites: >-
+      Lecture d'un article par son numéro exact, dans sa version en vigueur ; pas encore de
+      recherche plein texte (la recherche de l'API ignore le filtre par code : jugée non fiable le
+      2026-12-04) ni de version à une date passée. Un code de plus = un identifiant LEGITEXT vérifié
+      ajouté au descripteur.

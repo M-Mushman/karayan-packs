@@ -24,7 +24,7 @@ spec:
     - { need: "Gestion de projet : Jira, Zoho, Wrike, Notion", sort: compte-personnel, fate: a_creer, ref: compte-gestion-projet }
     - { need: "Comptes rendus de réunion : Leexi, tl;dv", sort: compte-personnel, fate: a_creer, ref: compte-comptes-rendus-reunion }
     - { need: "CRM ou ERP : Karlia", sort: compte-personnel, fate: a_creer, ref: compte-crm }
-    - { need: "Légifrance : CGI, LPF, Code civil et autres codes", sort: source-publique, fate: a_creer, ref: source-legifrance, note: "Notre propre connexion à l'API officielle PISTE (décision du 2026-12-02)." }
+    - { need: "Légifrance : CGI, LPF, Code civil et autres codes", sort: source-publique, fate: module, ref: source-legifrance@0.1.0, note: "Notre propre connexion à l'API officielle PISTE (décision du 2026-12-02) ; neuf codes, article en vigueur par son numéro (2026-12-04)." }
     - { need: "Doctrine fiscale : BOFiP", sort: corpus-reference, fate: a_creer, ref: corpus-bofip, note: "Données ouvertes du BOFiP ; licence et fréquence à vérifier." }
     - { need: "Droit fiscal à jour, en attendant : serveur public relayé", sort: serveur-mcp-tiers-relaye, fate: module, ref: "relais-fiscal-bensaid@0.1.0", note: "Usage personnel du porteur du projet ; pas pour les abonnés sans accord de l'éditeur." }
     - { need: "État de l'art", sort: parcours, fate: a_creer, ref: parcours-etat-de-l-art }
